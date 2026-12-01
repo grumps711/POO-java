@@ -17,12 +17,12 @@ import java.util.List;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-//Modelo: Mantener los refugios y realizar búsquedas.
+//---------Modelo: Mantener los refugios y realizar búsquedas.
 
 public class LlistaRefugis implements Serializable{
 
 
-    // URL de les dades obertes de la Generalitat
+    // ---------URL de les dades obertes de la Generalitat
     private static final String URL_REFUGIS = "https://analisi.transparenciacatalunya.cat/resource/9gu7-iwci.json?$limit=5000";
     private List<RefugiClimatic> llista;
 
@@ -35,7 +35,7 @@ public class LlistaRefugis implements Serializable{
         this.llista = new ArrayList<RefugiClimatic>();
     }
 
-    // Llegeix el JSON de la URL i el converteix en una llista d'objectes
+    // ---------Llegeix el JSON de la URL i el converteix en una llista d'objectes
     public void llegir() throws IOException {
 
         URL font = URI.create(URL_REFUGIS).toURL();
@@ -52,7 +52,7 @@ public class LlistaRefugis implements Serializable{
         }
     }
 
-    // Mostra els primers refugis de la llista
+    // ---------Mostra els primers refugis de la llista
     public void mostrarPrimers(int quantitat) {
 
         System.out.println("Total refugis: " + llista.size());
@@ -69,7 +69,7 @@ public class LlistaRefugis implements Serializable{
 
         Path fitxer = Path.of(FITXER_SER);
 
-        // Si el fitxer existeix, recuperem els objectes guardats
+        // ---------Si el fitxer existeix, recuperem els objectes guardats
         if (Files.exists(fitxer)) {
 
             try (ObjectInputStream entrada = new ObjectInputStream(
@@ -80,11 +80,11 @@ public class LlistaRefugis implements Serializable{
             }
         }
 
-        // Primera execucio: llegim el JSON des de la URL
+        //-------- Primera execucio: llegim el JSON des de la URL
         LlistaRefugis refugis = new LlistaRefugis();
         refugis.llegir();
 
-        // Guardem l'objecte serialitzat per a futures execucions
+        // ---------Guardem l'objecte serialitzat per a futures execucions
         try (ObjectOutputStream sortida = new ObjectOutputStream(
                 Files.newOutputStream(fitxer))) {
 
@@ -100,7 +100,6 @@ public class LlistaRefugis implements Serializable{
     public void altaRefugiClimatic(RefugiClimatic refugi) {
         llista.add(refugi);
     }
-
 
 
     @Override

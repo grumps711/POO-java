@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 public class RefugiClimatic implements Serializable{
 
-    // Correspondencia entre los camps del JSON i els atributs Java
+    // -----Correspondencia entre los camps del JSON i els atributs Java
     @SerializedName("nom")
     private String titol;
     private String municipi;

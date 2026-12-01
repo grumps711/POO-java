@@ -43,7 +43,7 @@ public class ControladorRefugis {
             return;
         }
 
-        // Generem un identificador unic per al nou refugi
+        // -------------Generem un identificador unic per al nou refugi
         String identificador = "MANUAL-" + UUID.randomUUID();
 
         RefugiClimatic nouRefugi = new RefugiClimatic(
@@ -62,5 +62,6 @@ public class ControladorRefugis {
         System.out.println(nouRefugi);
 
         vista.resetearFormulario();
+
     }
 }

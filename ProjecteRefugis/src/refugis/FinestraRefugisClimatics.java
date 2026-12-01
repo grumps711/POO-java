@@ -16,15 +16,15 @@ import javax.swing.JMenu;
 import javax.swing.JMenuItem;
 
 
-//Vista: Es lo que el usuario ve y utiliza para pedir algo. (ventanas, botones, campos de texto.)
+//----------Vista: Es lo que el usuario ve y utiliza para pedir algo. (ventanas, botones, campos de texto.)
 
 public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
-    // Botones de la ventana
+    // ---------Botones de la ventana
     private JButton botonC;
     private JButton botonOk;
 
-    // Campos donde el usuario introducira los datos
+    // --------Campos donde el usuario introducira los datos
     private JTextField campoNom;
     private JTextField campoTipologia;
     private JTextField campoMunicipi;
@@ -38,7 +38,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         this.init();
     }
 
-    
     private void init() {
 
         setSize(500, 400);
@@ -51,13 +50,13 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
 
-        // Contenidor del formulari d'alta
+        // --------Contenidor del formulari d'alta
         panelAlta = new JPanel(new BorderLayout());
 
         panelAlta.add(crearPanelInfo(), BorderLayout.NORTH);
         panelAlta.add(crearPanelBotones(), BorderLayout.SOUTH);
 
-        // Inicialment el formulari està ocult
+        // ---------Inicialment el formulari està ocult
         panelAlta.setVisible(false);
 
         panelPrincipal.add(panelAlta, BorderLayout.CENTER);
@@ -66,10 +65,9 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         setJMenuBar(crearMenuBar());
     }
 
-
     private JPanel crearPanelInfo() {
 
-        // Panel que organiza les 5 files verticalment
+        // ---------Panel que organiza les 5 files verticalment
         JPanel panelInfo = new JPanel(new GridLayout(5, 1, 0, 10));
 
         campoNom = new JTextField(20);
@@ -78,7 +76,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         campoAdreca = new JTextField(20);
         campoAigua = new JTextField(20);
 
-        // Cada fila conte un JLabel i un JTextField
+        // ---------Cada fila conte un JLabel i un JTextField
         panelInfo.add(crearFila("Nom del refugi:", campoNom));
         panelInfo.add(crearFila("Tipus del refugi:", campoTipologia));
         panelInfo.add(crearFila("Municipi:", campoMunicipi));
@@ -88,7 +86,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         return panelInfo;
     }
 
-    // Crea una fila amb FlowLayout: etiqueta seguida del camp de text
+    // ---------Crea una fila amb FlowLayout: etiqueta seguida del camp de text
     private JPanel crearFila(String text, JTextField camp) {
 
         JPanel fila = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
@@ -102,7 +100,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
     private JPanel crearPanelBotones() {
 
-        // Distribuimos los botones a izquierda y derecha
+        // ----------Distribuimos los botones a izquierda y derecha
         JPanel panelBotones = new JPanel(new BorderLayout());
 
         botonOk = new JButton("OK");
@@ -129,7 +127,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
             campoNom.requestFocusInWindow();
         });
 
-        // Encara no hem implementat la cerca
+        // ----------Encara no hem implementat la cerca
         itemCerca.setEnabled(false);
 
         menuRefugis.add(itemAlta);
@@ -144,7 +142,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
     public void addOyenteResetear(ActionListener listener) {
         botonC.addActionListener(listener);
     }
-
 
     @Override
     public String getNom() {
@@ -184,6 +181,5 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
     public void addOyenteAlta(ActionListener listener) {
         botonOk.addActionListener(listener);
     }
-
 
 }
