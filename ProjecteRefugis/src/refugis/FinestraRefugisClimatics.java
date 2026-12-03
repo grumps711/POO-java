@@ -3,6 +3,7 @@ package refugis;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.CardLayout;
 import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -13,6 +14,9 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.JTable;
+import javax.swing.JScrollPane;
+import javax.swing.JTabbedPane;
 
 
 //----------Vista: Es lo que el usuario ve y utiliza para pedir algo. (ventanas, botones, campos de texto.)
@@ -32,14 +36,32 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
     private JPanel panelAlta;
 
+    // Camps de la cerca
+    private JTextField campoLatitud;
+    private JTextField campoLongitud;
+    private JTextField campoCodiMunicipi;
+    private JTextField campoQuantitat;
+
+    // Botons de la cerca
+    private JButton botonCercar;
+    private JButton botonNetejar;
+
+    // Taula de resultats
+    private JTable taulaResultats;
+
+    // Panells de les diferents pantalles
+    private JPanel panelPantalles;
+    private CardLayout cardLayout;
+
     public FinestraRefugisClimatics() {
         super("App Refugis Climatics");
         this.init();
     }
 
+
     private void init() {
 
-        setSize(500, 400);
+        setSize(850, 600);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -49,18 +71,25 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
 
+        // Creem el formulari d'alta
         panelAlta = new JPanel(new BorderLayout());
 
         panelAlta.add(crearPanelInfo(), BorderLayout.NORTH);
         panelAlta.add(crearPanelBotones(), BorderLayout.SOUTH);
 
-        panelAlta.setVisible(false);
+        // Creem les pantalles de l'aplicacio
+        cardLayout = new CardLayout();
+        panelPantalles = new JPanel(cardLayout);
 
-        panelPrincipal.add(panelAlta, BorderLayout.CENTER);
+        panelPantalles.add(crearPanelCerca(), "Cerca");
+        panelPantalles.add(panelAlta, "Alta");
+
+        panelPrincipal.add(panelPantalles, BorderLayout.CENTER);
 
         setContentPane(panelPrincipal);
         setJMenuBar(crearMenuBar());
     }
+
 
     private JPanel crearPanelInfo() {
 
@@ -82,6 +111,59 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
         return panelInfo;
     }
+
+
+    private JPanel crearPanelCerca() {
+
+        JPanel panelCerca = new JPanel(new BorderLayout(10, 10));
+
+        // Camps per introduir les dades
+        JPanel panelCamps = new JPanel(new GridLayout(4, 2, 10, 10));
+
+        campoLatitud = new JTextField();
+        campoLongitud = new JTextField();
+        campoCodiMunicipi = new JTextField();
+        campoQuantitat = new JTextField("10");
+
+        panelCamps.add(new JLabel("Latitud:"));
+        panelCamps.add(campoLatitud);
+
+        panelCamps.add(new JLabel("Longitud:"));
+        panelCamps.add(campoLongitud);
+
+        panelCamps.add(new JLabel("Codi municipi (opcional):"));
+        panelCamps.add(campoCodiMunicipi);
+
+        panelCamps.add(new JLabel("Nombre de refugis:"));
+        panelCamps.add(campoQuantitat);
+
+        // Botons de la cerca
+        JPanel panelBotons = new JPanel(new FlowLayout());
+
+        botonCercar = new JButton("Cercar");
+        botonNetejar = new JButton("Netejar");
+
+        panelBotons.add(botonCercar);
+        panelBotons.add(botonNetejar);
+
+        // Part superior de la finestra
+        JPanel panelSuperior = new JPanel(new BorderLayout());
+
+        panelSuperior.add(panelCamps, BorderLayout.CENTER);
+        panelSuperior.add(panelBotons, BorderLayout.SOUTH);
+
+        panelCerca.add(panelSuperior, BorderLayout.NORTH);
+
+        // Taula on apareixeran els resultats
+        String[] columnes = {"Nom", "Municipi", "Tipologia", "Distància (km)"};
+
+        taulaResultats = new JTable(new Object[0][4], columnes);
+
+        panelCerca.add(new JScrollPane(taulaResultats), BorderLayout.CENTER);
+
+        return panelCerca;
+    }
+
 
     // ---------Crea una fila amb FlowLayout: etiqueta seguida del camp de text
     private JPanel crearFila(String text, JTextField camp) {
@@ -109,7 +191,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         return panelBotones;
     }
 
-
+    
     private JMenuBar crearMenuBar() {
 
         JMenuBar menuBar = new JMenuBar();
@@ -119,13 +201,15 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         JMenuItem itemAlta = new JMenuItem("Alta");
         JMenuItem itemCerca = new JMenuItem("Cerca");
 
+        // Mostrem el formulari d'alta
         itemAlta.addActionListener(e -> {
-            panelAlta.setVisible(true);
-            campoNom.requestFocusInWindow();
+            cardLayout.show(panelPantalles, "Alta");
         });
 
-        // ----------Encara no hem implementat la cerca
-        itemCerca.setEnabled(true);
+        // Mostrem el formulari de cerca
+        itemCerca.addActionListener(e -> {
+            cardLayout.show(panelPantalles, "Cerca");
+        });
 
         menuRefugis.add(itemAlta);
         menuRefugis.add(itemCerca);
@@ -134,6 +218,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
         return menuBar;
     }
+
 
     @Override
     public void addOyenteResetear(ActionListener listener) {

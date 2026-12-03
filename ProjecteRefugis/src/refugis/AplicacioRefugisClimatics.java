@@ -8,10 +8,10 @@ public class AplicacioRefugisClimatics {
 
     public static void main(String[] args) {
 
-        LlistaRefugis refugis;
+        GestorRefugis refugis;
 
         try {
-            refugis = LlistaRefugis.carregar();
+            refugis = GestorRefugis.carregar();
 
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("Error carregant els refugis: "

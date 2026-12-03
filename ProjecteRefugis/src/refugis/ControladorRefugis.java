@@ -8,9 +8,9 @@ import java.util.UUID;
 public class ControladorRefugis {
 
     private VistaRefugis vista;
-    private LlistaRefugis modelo;
+    private GestorRefugis modelo;
 
-    public ControladorRefugis(VistaRefugis vista, LlistaRefugis modelo) {
+    public ControladorRefugis(VistaRefugis vista, GestorRefugis modelo) {
 
         this.vista = vista;
         this.modelo = modelo;
