@@ -4,7 +4,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class GestorRefugis implements Serializable{
+public class GestorRefugis implements Serializable, Model{
     
     private static final long serialVersionUID = 1L;
     private static final String FITXER_SER = "refugis.ser";
@@ -22,7 +22,6 @@ public class GestorRefugis implements Serializable{
     public RefugiClimatic cercarRefugiClimatic(String identificador) {
         return refugis.get(identificador);
     }
-
 
 
 

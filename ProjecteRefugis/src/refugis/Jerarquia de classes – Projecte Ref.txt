@@ -1,0 +1,9 @@
+Jerarquia de classes – Projecte Refugis Climàtics
+
+La jerarquia està formada per una classe pare, `RefugiClimatic`, i dues classes filles, `ServeiPublic` i `ServeiPrivat`.
+
+- RefugiClimatic: conté els atributs comuns: identificador, nom, municipi, tipologia, adreça, aigua potable, latitud i longitud. Implementa `Serializable`.
+- ServeiPublic: hereta de `RefugiClimatic` i afegeix l'atribut `fontDades`, que identifica la procedència de la informació.
+- ServeiPrivat: hereta de `RefugiClimatic` i incorpora el preu per dia i les dates d'inici i finalització.
+
+Les classes filles utilitzen `extends` i `super()` per reutilitzar els atributs i constructors de la classe pare, evitant duplicar codi.

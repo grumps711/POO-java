@@ -16,6 +16,10 @@ public class RefugiClimatic implements Serializable{
     private String aiguaPotable;
     @SerializedName("indicador_refugi")
     private String identificador;
+    @SerializedName("codi_municipi")
+    private String codiMunicipi;
+
+
 
     private String latitud;
     private String longitud;
@@ -76,6 +80,10 @@ public class RefugiClimatic implements Serializable{
 
     public void setLongitud(String longitud) {
         this.longitud = longitud;
+    }
+
+    public String getCodiMunicipi() {
+        return codiMunicipi;
     }
 
     @Override

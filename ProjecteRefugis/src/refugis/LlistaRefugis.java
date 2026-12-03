@@ -19,7 +19,7 @@ import com.google.gson.reflect.TypeToken;
 
 //---------Modelo: Mantener los refugios y realizar búsquedas.
 
-public class LlistaRefugis implements Serializable{
+public class LlistaRefugis implements Serializable, ModelRefugis{
 
 
     // ---------URL de les dades obertes de la Generalitat
@@ -28,7 +28,6 @@ public class LlistaRefugis implements Serializable{
 
     private static final long serialVersionUID = 1L;
     private static final String FITXER_SER = "refugis.ser";
-
 
 
     public LlistaRefugis() {
@@ -63,8 +62,6 @@ public class LlistaRefugis implements Serializable{
     }
 
 
-
-    
     public static LlistaRefugis carregar() throws IOException, ClassNotFoundException {
 
         Path fitxer = Path.of(FITXER_SER);
@@ -96,6 +93,18 @@ public class LlistaRefugis implements Serializable{
         return refugis;
     }
 
+    //-- pendent!
+    public List<RefugiClimatic> cercarMesPropers(double latUsuari, double lonUsuari, String codiMunicipi, int quantitat) {
+
+        List<RefugiClimatic> resultats = new ArrayList<>();
+
+        for (int i = 0; i < llista.size(); i++) {
+
+  
+        }
+        return resultats;
+    }
+
 
     public void altaRefugiClimatic(RefugiClimatic refugi) {
         llista.add(refugi);
@@ -106,4 +115,11 @@ public class LlistaRefugis implements Serializable{
     public String toString() {
         return llista.toString();
     }
+
+    //---------- Pendent!!!
+    @Override
+    public RefugiClimatic cercarRefugiClimatic(String identificador) {
+        return null;
+    }
+
 }

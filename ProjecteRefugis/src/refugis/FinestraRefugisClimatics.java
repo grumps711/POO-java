@@ -4,16 +4,15 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionListener;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.JMenuBar;
-import javax.swing.JMenu;
-import javax.swing.JMenuItem;
 
 
 //----------Vista: Es lo que el usuario ve y utiliza para pedir algo. (ventanas, botones, campos de texto.)
@@ -50,13 +49,11 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
             BorderFactory.createEmptyBorder(15, 15, 15, 15)
         );
 
-        // --------Contenidor del formulari d'alta
         panelAlta = new JPanel(new BorderLayout());
 
         panelAlta.add(crearPanelInfo(), BorderLayout.NORTH);
         panelAlta.add(crearPanelBotones(), BorderLayout.SOUTH);
 
-        // ---------Inicialment el formulari està ocult
         panelAlta.setVisible(false);
 
         panelPrincipal.add(panelAlta, BorderLayout.CENTER);
@@ -128,7 +125,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         });
 
         // ----------Encara no hem implementat la cerca
-        itemCerca.setEnabled(false);
+        itemCerca.setEnabled(true);
 
         menuRefugis.add(itemAlta);
         menuRefugis.add(itemCerca);
