@@ -14,4 +14,9 @@ public interface VistaRefugis {
     void resetearFormulario();
     void addOyenteAlta(ActionListener listener);
     void addOyenteResetear(ActionListener listener);
+    String getLatitudCerca();
+    String getLongitudCerca();
+    String getCodiMunicipiCerca();
+    String getQuantitatCerca();
+    void addOyenteCerca(ActionListener listener);
 }

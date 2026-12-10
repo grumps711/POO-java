@@ -149,13 +149,107 @@ public class GestorRefugis implements Serializable, ModelRefugis {
             String codiMunicipi, int quantitat) {
 
         List<RefugiClimatic> resultats = new ArrayList<>();
+        List<RefugiClimatic> llista = new ArrayList<>(refugis.values());
 
-        return resultats;
+        // Recorrem tots els refugis
+        for (int i = 0; i < llista.size(); i++) {
+
+            RefugiClimatic refugi = llista.get(i);
+
+            // Filtrem pel municipi, si s'ha indicat
+            if (!codiMunicipi.isEmpty()) {
+                if (!codiMunicipi.equals(refugi.getCodiMunicipi())) {
+                    continue;
+                }
+            }
+
+            try {
+                double lat = convertirCoordenada(refugi.getLatitud(), true);
+                double lon = convertirCoordenada(refugi.getLongitud(), false);
+
+                // Comprovem que les coordenades siguin valides
+                if (lat >= 40 && lat <= 43 && lon >= 0 && lon <= 4) {
+                    resultats.add(refugi);
+                }
+
+            } catch (NumberFormatException | NullPointerException e) {
+                // Ignorem els refugis sense coordenades valides
+            }
+        }
+
+        // Ordenem els refugis per distancia
+        resultats.sort((a, b) -> Double.compare(
+            calcularDistanciaKm(latUsuari, lonUsuari, a),
+            calcularDistanciaKm(latUsuari, lonUsuari, b)
+        ));
+
+        // Retornem nomes la quantitat demanada
+        int limit = Math.min(quantitat, resultats.size());
+
+        return new ArrayList<>(resultats.subList(0, limit));
     }
+
+
+    // Convertim les coordenades del JSON a numeros
+    private double convertirCoordenada(String text, boolean esLatitud) {
+
+        double valor = Double.parseDouble(text);
+
+        if (!text.contains(".")) {
+
+            if (esLatitud) {
+                while (valor > 90) {
+                    valor = valor / 10;
+                }
+            } else {
+                while (valor > 4) {
+                    valor = valor / 10;
+                }
+            }
+        }
+
+        return valor;
+    }
+
+
+    // Calculem la distancia en quilometres
+    private double calcularDistanciaKm(
+            double latUsuari, double lonUsuari, RefugiClimatic refugi) {
+
+        double lat = convertirCoordenada(refugi.getLatitud(), true);
+        double lon = convertirCoordenada(refugi.getLongitud(), false);
+
+        double diferenciaLat = Math.toRadians(lat - latUsuari);
+        double diferenciaLon = Math.toRadians(lon - lonUsuari);
+
+        double a = Math.pow(Math.sin(diferenciaLat / 2), 2)
+                + Math.cos(Math.toRadians(latUsuari))
+                * Math.cos(Math.toRadians(lat))
+                * Math.pow(Math.sin(diferenciaLon / 2), 2);
+
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+        return 6371 * c;
+    }
+
 
 
     @Override
     public String toString() {
         return refugis.values().toString();
+    }
+
+
+    // Guardem els refugis al fitxer serialitzat
+    @Override
+    public void guardar() throws IOException {
+
+        Path fitxer = Path.of(FITXER_SER);
+
+        try (ObjectOutputStream sortida = new ObjectOutputStream(
+                Files.newOutputStream(fitxer))) {
+
+            sortida.writeObject(this);
+        }
     }
 }

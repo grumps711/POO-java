@@ -1,9 +1,9 @@
 package refugis;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.CardLayout;
 import java.awt.event.ActionListener;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -13,10 +13,9 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.JTable;
 import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
 
 
 //----------Vista: Es lo que el usuario ve y utiliza para pedir algo. (ventanas, botones, campos de texto.)
@@ -262,6 +261,31 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
     @Override
     public void addOyenteAlta(ActionListener listener) {
         botonOk.addActionListener(listener);
+    }
+
+    @Override
+    public String getLatitudCerca() {
+        return campoLatitud.getText();
+    }
+
+    @Override
+    public String getLongitudCerca() {
+        return campoLongitud.getText();
+    }
+
+    @Override
+    public String getCodiMunicipiCerca() {
+        return campoCodiMunicipi.getText();
+    }
+
+    @Override
+    public String getQuantitatCerca() {
+        return campoQuantitat.getText();
+    }
+
+    @Override
+    public void addOyenteCerca(ActionListener listener) {
+        botonCercar.addActionListener(listener);
     }
 
 }

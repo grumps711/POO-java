@@ -3,6 +3,8 @@ package refugis;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 public class ControladorRefugis {
@@ -28,6 +30,14 @@ public class ControladorRefugis {
                 vista.resetearFormulario();
             }
         });
+
+        // Escoltem el boto de cerca
+        this.vista.addOyenteCerca(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cercarRefugis();
+            }
+});
     }
 
     private void altaRefugi() {
@@ -57,6 +67,12 @@ public class ControladorRefugis {
 
         modelo.altaRefugiClimatic(nouRefugi);
 
+        try {
+            modelo.guardar();
+        } catch (IOException e) {
+            System.out.println("Error guardant el refugi.");
+        }
+
         System.out.println("Refugi donat d'alta:");
         System.out.println("Identificador: " + nouRefugi.getIdentificador());
         System.out.println(nouRefugi);
@@ -64,4 +80,44 @@ public class ControladorRefugis {
         vista.resetearFormulario();
 
     }
+
+
+    private void cercarRefugis() {
+
+        try {
+            // Agafem les dades de la finestra
+            double lat = Double.parseDouble(vista.getLatitudCerca().trim());
+            double lon = Double.parseDouble(vista.getLongitudCerca().trim());
+
+            String codi = vista.getCodiMunicipiCerca().trim();
+
+            int quantitat = Integer.parseInt(vista.getQuantitatCerca().trim());
+
+            if (quantitat <= 0 || lat < -90 || lat > 90
+                    || lon < -180 || lon > 180) {
+                System.out.println("Dades de cerca incorrectes.");
+                return;
+            }
+
+            // Demanem els refugis al gestor
+            List<RefugiClimatic> resultats =
+                modelo.cercarMesPropers(lat, lon, codi, quantitat);
+
+            // Mostrem els resultats per consola
+            System.out.println("Refugis mes propers:");
+
+            for (int i = 0; i < resultats.size(); i++) {
+
+                RefugiClimatic refugi = resultats.get(i);
+
+                System.out.println((i + 1) + ". "
+                    + refugi.getTitol() + " - "
+                    + refugi.getMunicipi());
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Introdueix numeros valids.");
+        }
+    }
+
 }
