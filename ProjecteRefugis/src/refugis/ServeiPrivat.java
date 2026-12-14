@@ -9,10 +9,7 @@ public class ServeiPrivat extends RefugiClimatic {
     private LocalDate dataInici;
     private LocalDate dataFi;
 
-    public ServeiPrivat(String identificador, String titol,
-            String municipi, String tipologiaRefugi,
-            String adreca, String aiguaPotable,
-            double preuPerDia, LocalDate dataInici, LocalDate dataFi) {
+    public ServeiPrivat(String identificador, String titol,String municipi, String tipologiaRefugi,String adreca, String aiguaPotable,double preuPerDia, LocalDate dataInici, LocalDate dataFi) {
         super(identificador, titol, municipi, tipologiaRefugi, adreca, aiguaPotable);
         this.preuPerDia = preuPerDia;
         this.dataInici = dataInici;

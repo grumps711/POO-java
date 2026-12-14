@@ -5,7 +5,6 @@ import java.io.Serializable;
 
 public class RefugiClimatic implements Serializable{
 
-    // -----Correspondencia entre los camps del JSON i els atributs Java
     @SerializedName("nom")
     private String titol;
     private String municipi;
@@ -18,12 +17,8 @@ public class RefugiClimatic implements Serializable{
     private String identificador;
     @SerializedName("codi_municipi")
     private String codiMunicipi;
-
-
-
     private String latitud;
     private String longitud;
-
     private static final long serialVersionUID = 1L;
 
     public RefugiClimatic(String titol, String municipi, String tipologiaRefugi, String adreca, String aiguaPotable) {
@@ -84,6 +79,10 @@ public class RefugiClimatic implements Serializable{
 
     public String getCodiMunicipi() {
         return codiMunicipi;
+    }
+
+    public void setCodiMunicipi(String codiMunicipi) {
+        this.codiMunicipi = codiMunicipi;
     }
 
     @Override

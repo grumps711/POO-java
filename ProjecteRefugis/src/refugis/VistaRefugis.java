@@ -19,4 +19,12 @@ public interface VistaRefugis {
     String getCodiMunicipiCerca();
     String getQuantitatCerca();
     void addOyenteCerca(ActionListener listener);
+    String getCodiMunicipiAlta();
+    String getLatitudAlta();
+    String getLongitudAlta();
+    String getPreuPerDia();
+    String getFontDades();
+    String getDataInici();
+    String getDataFi();
+    boolean esServeiPrivat();
 }
