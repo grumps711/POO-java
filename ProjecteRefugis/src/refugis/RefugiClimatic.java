@@ -5,8 +5,8 @@ import java.io.Serializable;
 
 public class RefugiClimatic implements Serializable{
 
-    @SerializedName("nom")
-    private String titol;
+   // @SerializedName("nom")
+    private String nom;
     private String municipi;
     @SerializedName("tipologia")
     private String tipologiaRefugi;
@@ -17,13 +17,13 @@ public class RefugiClimatic implements Serializable{
     private String identificador;
     @SerializedName("codi_municipi")
     private String codiMunicipi;
-    private String latitud;
-    private String longitud;
+    private double latitud;
+    private double longitud;
     private static final long serialVersionUID = 1L;
 
     public RefugiClimatic(String titol, String municipi, String tipologiaRefugi, String adreca, String aiguaPotable) {
 
-        this.titol = titol;
+        this.nom = titol;
         this.municipi = municipi;
         this.tipologiaRefugi = tipologiaRefugi;
         this.adreca = adreca;
@@ -37,8 +37,8 @@ public class RefugiClimatic implements Serializable{
         this.identificador = identificador;
     }
 
-    public String getTitol() {
-        return titol;
+    public String getNom() {
+        return nom;
     }
 
     public String getMunicipi() {
@@ -61,19 +61,19 @@ public class RefugiClimatic implements Serializable{
         return identificador;
     }
 
-    public String getLatitud() {
+    public double getLatitud() {
         return latitud;
     }
 
-    public void setLatitud(String latitud) {
+    public void setLatitud(double latitud) {
         this.latitud = latitud;
     }
 
-    public String getLongitud() {
+    public double getLongitud() {
         return longitud;
     }
 
-    public void setLongitud(String longitud) {
+    public void setLongitud(double longitud) {
         this.longitud = longitud;
     }
 
@@ -85,9 +85,12 @@ public class RefugiClimatic implements Serializable{
         this.codiMunicipi = codiMunicipi;
     }
 
+    public double getPreuPerDia(){
+        return 0;
+    }
     @Override
     public String toString() {
-        return titol + " [" + tipologiaRefugi + "]" +
+        return nom + " [" + tipologiaRefugi + "]" +
             "\n   " + municipi + " · " + adreca +
             "\n   Aigua potable: " + aiguaPotable;
     }

@@ -1,4 +1,3 @@
-
 package refugis;
 
 import java.io.IOException;
@@ -122,7 +121,7 @@ public class ControladorRefugis {
                 RefugiClimatic refugi = resultats[i];
 
                 System.out.println((i + 1) + ". "
-                    + refugi.getTitol() + " - "
+                    + refugi.getNom() + " - "
                     + refugi.getMunicipi());
             }
 

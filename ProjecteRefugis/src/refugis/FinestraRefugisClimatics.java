@@ -79,7 +79,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         setJMenuBar(crearMenuBar());
     }
 
-
     private JPanel crearPanelInfo() {
 
         JPanel panelInfo = new JPanel(new GridLayout(0, 1, 0, 10));
@@ -118,7 +117,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
         return panelInfo;
     }
-
 
     private JPanel crearPanelCerca() {
 
@@ -172,7 +170,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
         return fila;
     }
 
-
     private JPanel crearPanelBotones() {
 
         JPanel panelBotones = new JPanel(new BorderLayout());
@@ -183,8 +180,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
         return panelBotones;
     }
-
-    
+   
     private JMenuBar crearMenuBar() {
 
         JMenuBar menuBar = new JMenuBar();
@@ -206,7 +202,6 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis {
 
         return menuBar;
     }
-
 
     @Override
     public void addOyenteResetear(ActionListener listener) {
