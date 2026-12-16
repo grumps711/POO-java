@@ -13,12 +13,14 @@ import com.google.gson.Gson;
 
 public class GestorRefugis implements ModelRefugis{
     
-    private Map<String, RefugiClimatic> refugis;
-    private Map<LocalDate, Map<String, Map<String, Reserva>>> reserves;
+    private Map<String, RefugiClimatic> refugisMap;
+    private Map<LocalDate, Map<String, Map<String, Reserva>>> reservesMap;
+
+
 
     public GestorRefugis() {
-        refugis = new HashMap<>();
-        reserves = new HashMap<>();
+        refugisMap = new HashMap<>();
+        reservesMap = new HashMap<>();
     }
 
 
@@ -32,9 +34,8 @@ public class GestorRefugis implements ModelRefugis{
         //instrucció per obrir el JSON per poder llegirlo
         InputStreamReader lector = new InputStreamReader(URI.create(url).toURL().openStream());
 
-        //creem el Gson, objecte que convertirà el JSON en objectes Java
+        //creem el Gson, objecte que convertirà el JSON en objectes Java - lector diu on esta el JSON - convertir a array objectes
         Gson gson = new Gson();
-
         RefugiClimatic[] dades = gson.fromJson(lector, RefugiClimatic[].class);
 
         lector.close();
@@ -44,70 +45,92 @@ public class GestorRefugis implements ModelRefugis{
         }
     }
 
-//***************Donar d'alta Refugi *************/
+//******ALTA*********Donar d'alta Refugi (els del JSON)*************/
     @Override
-    public void altaRefugiClimatic(RefugiClimatic refugi) {
+    public boolean altaRefugiClimatic(RefugiClimatic refugi) {
        
         String id = refugi.getIndicador_refugi(); //indicador_refugi es el id
     
-        if (!refugis.containsKey(id)){
-            refugis.put(id, refugi); //si no existeix el refugi amb aquest id el posa dins
+        if (!refugisMap.containsKey(id)){
+            refugisMap.put(id, refugi); //si no existeix el refugi amb aquest id el posa dins
+
+            return true;
         }
+
+        return false;
     }
     
-//***************Donar d'alta Reserva *************/
+//****RESERVA***********Donar d'alta Reserva *************/
     @Override
     public void ferReserva(Reserva reserva) {
 
-        //obtenim la primera clau de data 
+        //obtenim la data de la reserva per mirar dins del primer map (clau 1)
 
         LocalDate data = reserva.getData();
 
-        if (!reserves.containsKey(data)) {
-            reserves.put(data, new HashMap<>()); //si no existeix, afegeix la data i li associa un Map de refugis buit.
-        }
+        //si no existeix la data, afegeix la data i li associa un Map de refugis buit.
+        if (!reservesMap.containsKey(data)) {reservesMap.put(data, new HashMap<>());}
+
+        //i si existeix la data guardem la clau del map
+        Map<String, Map<String, Reserva>> refugisDelDiaMap = reservesMap.get(data);
 
 
-        //si existeix la data guardem la clau del map
 
-        Map<String, Map<String, Reserva>> refugisDelDia = reserves.get(data);
-
-        //obtenim el refugi demanat
+        //obtenim el id del refugi demanat per mirar dins del segon map (clau 2)
 
         String idRefugi = reserva.getRefugi().getIndicador_refugi();
 
-        if (!refugisDelDia.containsKey(idRefugi)) {
-            refugisDelDia.put(idRefugi, new HashMap<>()); //si no existeix el refugi dins dels refugis del dia, afegeix el refugi i un map buit pels DNIs
-        }
+        //si no existeix el refugi dins dels refugis del dia, afegeix el refugi i un map buit pels DNIs
+        if (!refugisDelDiaMap.containsKey(idRefugi)) {refugisDelDiaMap.put(idRefugi, new HashMap<>()); }
 
-        //si existeix el refugi guardem la clau del map
-        Map<String, Reserva> reservesDelRefugi = refugisDelDia.get(idRefugi);
+        //i si existeix el refugi guardem la clau del map
+        Map<String, Reserva> reservesDelRefugiMap = refugisDelDiaMap.get(idRefugi);
         
 
-        String dni = reserva.getDNI(); //obtenim dni de la persona
 
-        if (reservesDelRefugi.containsKey(dni)) {  //si el dni ja existeix no fa la reserva
-            System.out.println("Aquest DNI ja te una reserva.");
-            return;
-        }
+        //obtenim dni de la persona (clau 3)
+
+        String dni = reserva.getDNI(); 
+
+        //si el dni ja existeix no fa la reserva
+        if (reservesDelRefugiMap.containsKey(dni)) {System.out.println("Aquest DNI ja te una reserva.");return;}
 
         // comprobació que no passi del limit de 100 persones
-        if (reservesDelRefugi.size() >= 100) {
-            System.out.println("El refugi esta ple.");
-            return;
-        }
+        if (reservesDelRefugiMap.size() >= 100) {System.out.println("El refugi esta ple.");return;}
 
-        reservesDelRefugi.put(dni, reserva); //aqui fa la reserva definitiva
+        //si el dni no existeix el fica dins del tercer map
+        reservesDelRefugiMap.put(dni, reserva); //aqui fa la reserva definitiva
+
+        System.out.println("Reserva feta correctament");
+        System.out.println("");
+        mostrarReserves();
 
     }
 
 
+    private void mostrarReserves(){
 
-//**********************Calcul de distancies ***************************/
+        System.out.println("Reserves acumulades");
+        
+        //** recorre de la seguent manera: recorre cada una d'aquesta cosa que esta dins de : aquest conjunt de V valors (no claus) */
+        for (Map<String, Map<String, Reserva>> refugisDelDiaMap : reservesMap.values()) {
+            for (Map<String,Reserva> reservesDelRefugiMap : refugisDelDiaMap.values()) {
+                for (Reserva r : reservesDelRefugiMap.values()) {
+                    System.out.println(r.getDNI() + " - " + r.getData() + " - " + r.getRefugi() + " - " + r.getPreu());
+                }
+            }
+        }
+    }
+
+
+
+//*****CERCA*****************Calcul de distancies ***************************/
     @Override
     public ArrayList<RefugiClimaticDistancia> buscarMesPropers(double latUsuari, double lonUsuari, int quantitat) {
 
-        ArrayList<RefugiClimaticDistancia> candidats = new ArrayList<>(); //llista on guardarem un array de refugi+distancia
+        //* fem servir arraylist per poder fer el .sort */
+        ArrayList<RefugiClimaticDistancia> candidats = new ArrayList<>(); //llista on guardarem un array de refugi+distancia 
+
 
 
         //si la quantitat no es bona s'acaba el mètode
@@ -116,7 +139,7 @@ public class GestorRefugis implements ModelRefugis{
         }
 
 
-        for (RefugiClimatic refugi : refugis.values()) {  //for-each: recorre tots els RefugiClimatic guardats dins el Map "refugis" 
+        for (RefugiClimatic refugi : refugisMap.values()) {  //for-each: recorre tots els RefugiClimatic guardats dins el Map "refugis" 
 
             double distancia = calcularDistancia(latUsuari, lonUsuari, refugi);
             
@@ -146,12 +169,12 @@ public class GestorRefugis implements ModelRefugis{
 
     @Override
     public RefugiClimatic bucarRefugiClimatic(String identificador) {
-        return refugis.get(identificador);
+        return refugisMap.get(identificador);
     }
 
 
     public int getNombreRefugis(){
-        return refugis.size();
+        return refugisMap.size();
     }
 
     

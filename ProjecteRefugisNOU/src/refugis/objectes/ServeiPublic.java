@@ -5,9 +5,9 @@ public class ServeiPublic extends RefugiClimatic{
 
     private String fontDades;
 
-    public ServeiPublic(String nom, String indicador_refugi, String municipi, String codi_municipi, double latitud,
+    public ServeiPublic(String nom, String indicador_refugi, String municipi, String codiMunicipi, double latitud,
             double longitud, String aigua, String adreca, String tipologia, String fontDades) {
-        super(nom, indicador_refugi, municipi, codi_municipi, latitud, longitud, aigua, adreca, tipologia);
+        super(nom, indicador_refugi, municipi, codiMunicipi, latitud, longitud, aigua, adreca, tipologia);
         this.fontDades = fontDades;
     }
 

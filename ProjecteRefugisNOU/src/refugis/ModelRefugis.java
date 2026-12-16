@@ -7,7 +7,7 @@ import refugis.objectes.Reserva;
 
 public interface ModelRefugis {
 
-    void altaRefugiClimatic(RefugiClimatic refugi);
+    boolean altaRefugiClimatic(RefugiClimatic refugi);
     void ferReserva(Reserva reserva);
     ArrayList<RefugiClimaticDistancia> buscarMesPropers(double latUsuari, double lonUsuari, int quantitat);
     RefugiClimatic bucarRefugiClimatic(String identificador);

@@ -5,7 +5,7 @@ public class RefugiClimatic {
     private String nom;
     private String indicador_refugi;  //el id del refugi
     private String municipi;
-    private String codi_municipi;
+    private String codi_municipi; //ho deixo en String perque sino es menja el 0 de davant
     private double latitud;
     private double longitud;
     private String aigua;
@@ -13,12 +13,12 @@ public class RefugiClimatic {
     private String tipologia;
     
     
-    public RefugiClimatic(String nom, String indicador_refugi, String municipi, String codi_municipi, double latitud,
+    public RefugiClimatic(String nom, String indicador_refugi, String municipi, String codiMunicipi, double latitud,
             double longitud, String aigua, String adreca, String tipologia) {
         this.nom = nom;
         this.indicador_refugi = indicador_refugi;
         this.municipi = municipi;
-        this.codi_municipi = codi_municipi;
+        this.codi_municipi = codiMunicipi;
         this.latitud = latitud;
         this.longitud = longitud;
         this.aigua = aigua;
