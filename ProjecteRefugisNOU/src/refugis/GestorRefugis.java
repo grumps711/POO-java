@@ -45,7 +45,7 @@ public class GestorRefugis implements ModelRefugis{
         }
     }
 
-//******ALTA*********Donar d'alta Refugi (els del JSON)*************/
+//******ALTA*********Donar d'alta Refugi (part de la vista)*************/
     @Override
     public boolean altaRefugiClimatic(RefugiClimatic refugi) {
        
@@ -132,14 +132,7 @@ public class GestorRefugis implements ModelRefugis{
         ArrayList<RefugiClimaticDistancia> candidats = new ArrayList<>(); //llista on guardarem un array de refugi+distancia 
 
 
-
-        //si la quantitat no es bona s'acaba el mètode
-        if (quantitat <= 0) {
-            return candidats;
-        }
-
-
-        for (RefugiClimatic refugi : refugisMap.values()) {  //for-each: recorre tots els RefugiClimatic guardats dins el Map "refugis" 
+        for (RefugiClimatic refugi : refugisMap.values()) {  //for-each: recorre tots els RefugiClimatic guardats dins el Map "refugisMap" (V) 
 
             double distancia = calcularDistancia(latUsuari, lonUsuari, refugi);
             

@@ -8,7 +8,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
-
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -17,12 +16,10 @@ import javax.swing.JList;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-
 import refugis.objectes.RefugiClimatic;
 import refugis.objectes.RefugiClimaticDistancia;
 
@@ -74,10 +71,10 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         //********organització de les pantalles********/
 
         cardLayout = new CardLayout();
-        pantalles = new JPanel(cardLayout);
+        pantalles = new JPanel(cardLayout); //pantalles es el contenidor dels 2 panells principals
 
         pantalles.add(panelAlta, "Alta");
-        pantalles.add(panelCerca, "Cerca");
+        pantalles.add(panelCerca, "Cerca"); 
 
         add(pantalles);
 
@@ -93,14 +90,16 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         //metodes necessaris per mostrar  les pantalles de alta i de cerca!
       //detecta quan el usuari li dona a la opció de "Alta" del menu i mostra la pantalla de "Alta" dels refugis
         opcioAlta.addActionListener(new ActionListener() {
+            @Override
             public void actionPerformed(ActionEvent e) { //metode quan usuari fa click (e = click usuari)
                 cardLayout.show(pantalles, "Alta");
             }
         });
 
         opcioCerca.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                cardLayout.show(pantalles, "Cerca");
+            @Override
+              public void actionPerformed(ActionEvent e) {
+                cardLayout.show(pantalles, "Cerca"); //mostres el contenidor pantalles i dius el nom del panel "Cerca" que vols veure
             }
         });
 
@@ -371,6 +370,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
        
         RefugiClimaticDistancia[] refugis = new RefugiClimaticDistancia[resultats.size()]; //creem un nou array per ficarhi els refugis-distancia
 
+        //el metode .setListData de la JList no accepta ArrayLists! pero si Arrays - Arraylist em va bé per ordenar
 
         for (int i = 0; i < resultats.size(); i++) {
 

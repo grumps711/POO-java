@@ -22,7 +22,7 @@ public class App {
 
                 new ControladorRefugis(vista, model);
 
-                vista.setVisible(true);
+                vista.setVisible(true); //metode de JFrame 
 
             }
         });

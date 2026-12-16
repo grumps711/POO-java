@@ -77,7 +77,7 @@ public class ControladorRefugis {
         if(privat){
             double preuPerDia = vista.getPreuPerDia();
             refugi = new ServeiPrivat(nom, indicador_refugi, municipi, codiMunicipi, latitud, longitud, aigua, adreca, tipologia, preuPerDia);
-            if(preuPerDia<0){System.out.println("El preu no pot ser negatiu");}
+            if(preuPerDia<0){System.out.println("El preu no pot ser negatiu");return;}
         }
 
         else{
@@ -105,13 +105,13 @@ public class ControladorRefugis {
         double latitud = vista.getLatitudCerca();
         double longitud = vista.getLongitudCerca();
         int quantitat = vista.getQuantitatCerca();
-        if(quantitat<=0){System.out.println("La quantitat ha de ser superior a zero!");}
-        ArrayList<RefugiClimaticDistancia> resultats;
+        if(quantitat<=0){System.out.println("La quantitat ha de ser superior a zero!");return;}
+        ArrayList<RefugiClimaticDistancia> resultats; //utilitzem arraylist per llista temporal i ordenar amb .sort
 
-        //metode del gestor per trobar els resultats del map, tambe ordena, i limita quantitat
+        //*metode del gestor per trobar els resultats del map, tambe ordena, i limita quantitat
         resultats = model.buscarMesPropers(latitud, longitud, quantitat);
 
-        //metode per posar en un JList els resultats 
+        //*metode per posar en un JList els resultats 
         vista.mostrarResultats(resultats);
     }
 
@@ -121,12 +121,12 @@ public class ControladorRefugis {
         
         //*** recuperem de la vista tots els parámetres necessaris per crear una reserva! */
         String dni = vista.getDNI();
-        if(dni.isEmpty()){System.out.println("Introdueix dni: ");}
+        if(dni.isEmpty()){System.out.println("Introdueix dni!");}
 
         LocalDate data = vista.getDataReserva();
 
         RefugiClimatic refugi = vista.getRefugiSeleccionat();
-        if(refugi==null){System.out.println("Selecciona refugi: ");}
+        if(refugi==null){System.out.println("Selecciona refugi!");}
 
         double preu = refugi.getPreuPerDia();
 
