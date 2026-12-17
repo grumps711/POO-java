@@ -40,7 +40,7 @@ public class RefugiClimaticDistancia implements Comparable<RefugiClimaticDistanc
 
 
     public String toString(){
-        return refugi.getNom() + "-" + refugi.getMunicipi() + " Distancia: " + getDistancia() + " Preu: " + refugi.getPreuPerDia() + "€";
+        return refugi.getIndicador_refugi() + "-" + refugi.getMunicipi() + " Distancia: " + getDistancia() + " Preu: " + refugi.getPreuPerDia() + "€";
     }
 
 }

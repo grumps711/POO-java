@@ -8,13 +8,15 @@ public class Reserva {
     private LocalDate data;
     private RefugiClimatic refugi;
     private double preu; //??
+    private boolean haEntrat;
     
     
-    public Reserva(String DNI, LocalDate data, RefugiClimatic refugi, double preu) {
+    public Reserva(String DNI, LocalDate data, RefugiClimatic refugi, double preu, boolean haEntrat) {
         this.DNI = DNI;
         this.data = data;
         this.refugi = refugi;
         this.preu = preu;
+        this.haEntrat = haEntrat;
     }
 
 
@@ -55,6 +57,14 @@ public class Reserva {
 
     public void setPreu(double preu) {
         this.preu = preu;
+    }
+
+    public boolean isHaEntrat() {
+        return haEntrat;
+    }
+
+    public void setHaEntrat(boolean haEntrat) {
+        this.haEntrat = haEntrat;
     }
 
 

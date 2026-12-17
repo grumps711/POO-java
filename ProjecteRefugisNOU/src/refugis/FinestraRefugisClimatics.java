@@ -25,7 +25,6 @@ import refugis.objectes.RefugiClimaticDistancia;
 
 public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
 
-
     private JTextField campNom;
     private JTextField campMunicipi;
     private JTextField campCodiMunicipi;
@@ -39,12 +38,15 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
     private JTextField campQuantitat;
     private JTextField campDNICerca;
     private JTextField campDataReservaCerca;
+    private JTextField campDniEntrada;
+    private JTextField campNomRefugiEntrant;
     private JCheckBox checkPrivat;
     private JTextField campPreu;
     private JButton botoCercar;
     private JButton botoAlta;
     private JButton botoNetejar;
     private JButton botoReservar;
+    private JButton botoEntrada;
     private JPanel pantalles;
     private CardLayout cardLayout;
     private JList<RefugiClimaticDistancia> llistaResultats; //*fem servir llista (refugi - distancia) per mostrar resultats i poder triar */
@@ -59,32 +61,37 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         setLocationRelativeTo(null);
 
         //******pantalla de donar d'alta un refugi***********simplificat amb un metode/
-
         JPanel panelAlta = crearPanelAlta();
 
 
         //*********pantalla per buscar refugis*********/
-
         JPanel panelCerca = crearPanelCerca();
 
 
-        //********organització de les pantalles********/
+        //*********pantalla per anotar una entrada*********/
+        JPanel panelEntrada = crearPanelEntrada();
 
+
+        //********organització de les pantalles********/
         cardLayout = new CardLayout();
         pantalles = new JPanel(cardLayout); //pantalles es el contenidor dels 2 panells principals
 
         pantalles.add(panelAlta, "Alta");
         pantalles.add(panelCerca, "Cerca"); 
+        pantalles.add(panelEntrada, "Entrada");
 
         add(pantalles);
 
 
         //***********Menu superiorr************/
-
         JMenuBar barra = new JMenuBar();
-        JMenu menu = new JMenu("Refugis");
+        JMenu refugiMenu = new JMenu("Refugis");
+        JMenu entradaMenu = new JMenu("Entrada");
+        JMenu sortidaMenu = new JMenu("Sortir");
+        JMenuItem novaEntrada = new JMenuItem("Nova entrada");
         JMenuItem opcioAlta = new JMenuItem("Alta");
         JMenuItem opcioCerca = new JMenuItem("Cerca");
+        JMenuItem opcioSortir = new JMenuItem("Sortir");
 
 
         //metodes necessaris per mostrar  les pantalles de alta i de cerca!
@@ -103,10 +110,30 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
             }
         });
 
-        menu.add(opcioAlta);
-        menu.add(opcioCerca);
-        barra.add(menu);
+        novaEntrada.addActionListener(new ActionListener() {
+            @Override
+              public void actionPerformed(ActionEvent e) {
+                cardLayout.show(pantalles, "Entrada"); //mostres el contenidor pantalles i dius el nom del panel "Cerca" que vols veure
+            }
+        });
+
+        opcioSortir.addActionListener(new ActionListener() {
+            @Override
+              public void actionPerformed(ActionEvent e) {
+                cardLayout.show(pantalles, "Entrada"); //mostres el contenidor pantalles i dius el nom del panel "Cerca" que vols veure
+            }
+        });
+
+        refugiMenu.add(opcioAlta);
+        refugiMenu.add(opcioCerca);
+        barra.add(refugiMenu);
+        entradaMenu.add(novaEntrada);
+        barra.add(entradaMenu);
+        sortidaMenu.add(opcioSortir);
+        barra.add(sortidaMenu);
+
         setJMenuBar(barra); //*per posar les opcions al menu superior */
+
     }
     
 
@@ -149,12 +176,10 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         
 
         //******aquesta es la fila a on posem el nom****/
-
         filaNom.add(labelNom);
         filaNom.add(campNom);
         
         //*******aquesta es la fila on posem servei privat i el preu ********/
-
         filaPreu.add(checkPrivat);
         filaPreu.add(labelPreu);
         filaPreu.add(campPreu);
@@ -246,6 +271,33 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         return panelCerca;
     }
 
+    public JPanel crearPanelEntrada(){
+
+        JPanel panelEntrada = new JPanel(new BorderLayout());
+        JPanel filaDniEntrada = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel filaNomRefugi = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel filaBotons = new JPanel(new FlowLayout());
+        JLabel labelDniEntrada = new JLabel("DNI del nou entrant:");
+        JLabel labelNomRefugi = new JLabel("Nom del refugi que estem:");
+        campDniEntrada = new JTextField(20);
+        campNomRefugiEntrant = new JTextField(20);
+        botoEntrada = new JButton("Entrada");
+
+        filaDniEntrada.add(labelDniEntrada);
+        filaDniEntrada.add(campDniEntrada);
+        filaNomRefugi.add(labelNomRefugi);
+        filaNomRefugi.add(campNomRefugiEntrant);
+        filaBotons.add(botoEntrada);
+
+        panelEntrada.add(filaDniEntrada, BorderLayout.NORTH);
+        panelEntrada.add(filaNomRefugi, BorderLayout.CENTER);
+        panelEntrada.add(filaBotons, BorderLayout.SOUTH);
+
+
+        return panelEntrada;
+
+    }
+
 
     @Override
     public String getNom() {
@@ -285,6 +337,17 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
     @Override
     public String getDNI() {
         return campDNICerca.getText();
+    }
+
+
+    @Override
+    public String getDniEntrada() {
+        return campDniEntrada.getText();
+    }
+
+    @Override
+    public String getIdRefugiEntrada() {
+        return campNomRefugiEntrant.getText();
     }
 
 
@@ -348,6 +411,11 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
        botoReservar.addActionListener(listener);
     }
 
+    @Override
+    public void addOyenteEntrada(ActionListener listener) {
+        botoEntrada.addActionListener(listener);
+    }
+
 
     @Override
     public void netejarFormulari() {
@@ -397,5 +465,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         return seleccionat.getRefugi(); // retornem el refugi seleccionat!
     }
 
+    
+  
 
 }

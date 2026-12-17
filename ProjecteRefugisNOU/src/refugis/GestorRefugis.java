@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URI;
 import com.google.gson.Gson;
+import java.util.Date;
 
 public class GestorRefugis implements ModelRefugis{
     
@@ -170,6 +171,33 @@ public class GestorRefugis implements ModelRefugis{
         return refugisMap.size();
     }
 
-    
 
+
+    @Override
+    public Reserva buscarNovaEntrada(String dniEntrada, String idRefugiEntrada){
+
+
+        Reserva reservaTrobada;
+        LocalDate primeraClau = LocalDate.now();
+
+        if (reservesMap.containsKey(primeraClau)){
+            if (reservesMap.get(primeraClau).containsKey(idRefugiEntrada)){
+                return reservesMap.get(primeraClau).get(idRefugiEntrada).get(dniEntrada);
+
+            }
+        }
+        return null;
+
+        //*lo del system out println s'haura de fer al controlador
+
+  
+        //* es mostrarà un icono verd, un icono groc o un icono vermell segons si es fa la reserva o no */
+        
+
+                    
+
+                
+            
+        
+    }
 }

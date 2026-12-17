@@ -55,6 +55,13 @@ public class ControladorRefugis {
             }
         });
 
+        vista.addOyenteEntrada(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {    //**si s'apreta botó (e) es fa metode reservarRefugi, implementat per ActionListener */
+                novaEntradaPersona();
+            }
+        });
+
     }
 
 
@@ -130,10 +137,45 @@ public class ControladorRefugis {
 
         double preu = refugi.getPreuPerDia();
 
-        Reserva reserva = new Reserva(dni, data, refugi, preu);
+        Reserva reserva = new Reserva(dni, data, refugi, preu, false);
 
         //*** ara que ja tenim l'objecte Reserva fet l'enviem al gestor */
         model.ferReserva(reserva);
+
     }
+
+
+
+    public void novaEntradaPersona(){
+
+        //*** recuperem de la vista tots els parámetres necessaris! */
+
+        String dniEntrada = vista.getDniEntrada();
+        String idRefugiEntrada = vista.getIdRefugiEntrada();
+
+        Reserva r = model.buscarNovaEntrada(dniEntrada, idRefugiEntrada);
+
+
+
+        if(r.getDNI().equals(dniEntrada) && r.getRefugi().getNom().equals(idRefugiEntrada) && !r.isHaEntrat()){
+
+            System.out.println("La persona pot passar!");
+            System.out.println("DNI: " + r.getDNI() + " - Dia de reserva: " + r.getData() + " - Pel refugi: " + r.getRefugi() + " - Ha de pagar: " + r.getPreu());
+
+            r.setHaEntrat(true);
+        }
+
+        else if(r.getDNI().equals(dniEntrada) && r.getRefugi().getNom().equals(idRefugiEntrada) && r.isHaEntrat()){
+            System.out.println("Error, aquesta persona ja ha entrat!");
+        }
+
+        else{
+            System.out.println("La persona no té reserva!");
+        }
+
+    }
+
+
+    
 
 }

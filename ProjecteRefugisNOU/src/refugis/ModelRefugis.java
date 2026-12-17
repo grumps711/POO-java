@@ -11,6 +11,7 @@ public interface ModelRefugis {
     void ferReserva(Reserva reserva);
     ArrayList<RefugiClimaticDistancia> buscarMesPropers(double latUsuari, double lonUsuari, int quantitat);
     RefugiClimatic bucarRefugiClimatic(String identificador);
+    Reserva buscarNovaEntrada(String dniEntrada, String idRefugiEntrada);
     
 
 }
