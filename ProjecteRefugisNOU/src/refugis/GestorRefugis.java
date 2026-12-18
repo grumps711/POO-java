@@ -176,8 +176,6 @@ public class GestorRefugis implements ModelRefugis{
     @Override
     public Reserva buscarNovaEntrada(String dniEntrada, String idRefugiEntrada){
 
-
-        Reserva reservaTrobada;
         LocalDate primeraClau = LocalDate.now();
 
         if (reservesMap.containsKey(primeraClau)){
@@ -188,16 +186,5 @@ public class GestorRefugis implements ModelRefugis{
         }
         return null;
 
-        //*lo del system out println s'haura de fer al controlador
-
-  
-        //* es mostrarà un icono verd, un icono groc o un icono vermell segons si es fa la reserva o no */
-        
-
-                    
-
-                
-            
-        
     }
 }

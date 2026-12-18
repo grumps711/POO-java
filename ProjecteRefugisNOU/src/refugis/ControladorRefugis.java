@@ -153,29 +153,26 @@ public class ControladorRefugis {
         String dniEntrada = vista.getDniEntrada();
         String idRefugiEntrada = vista.getIdRefugiEntrada();
 
-        Reserva r = model.buscarNovaEntrada(dniEntrada, idRefugiEntrada);
+        Reserva reserva = model.buscarNovaEntrada(dniEntrada, idRefugiEntrada);
 
 
-
-        if(r.getDNI().equals(dniEntrada) && r.getRefugi().getNom().equals(idRefugiEntrada) && !r.isHaEntrat()){
-
-            System.out.println("La persona pot passar!");
-            System.out.println("DNI: " + r.getDNI() + " - Dia de reserva: " + r.getData() + " - Pel refugi: " + r.getRefugi() + " - Ha de pagar: " + r.getPreu());
-
-            r.setHaEntrat(true);
+        if(reserva == null){
+            vista.mostrarEntradaDenegada("No hi ha cap reserva per a avui en aquest refugi");
         }
 
-        else if(r.getDNI().equals(dniEntrada) && r.getRefugi().getNom().equals(idRefugiEntrada) && r.isHaEntrat()){
+        else if(reserva.isHaEntrat()){
+
+            vista.mostrarEntradaRepetida();
             System.out.println("Error, aquesta persona ja ha entrat!");
         }
 
         else{
-            System.out.println("La persona no té reserva!");
+            reserva.setHaEntrat(true);
+            vista.mostrarEntradaCorrecta();
+            System.out.println("La persona pot passar!");
         }
 
     }
 
-
-    
 
 }

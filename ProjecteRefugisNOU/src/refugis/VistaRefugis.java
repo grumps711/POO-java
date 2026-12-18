@@ -33,5 +33,8 @@ public interface VistaRefugis {
     void addOyenteReservar(ActionListener listener);
     void addOyenteEntrada(ActionListener listener);
     void mostrarResultats(ArrayList<RefugiClimaticDistancia> resultats);
+    void mostrarEntradaCorrecta();
+    void mostrarEntradaRepetida();
+    void mostrarEntradaDenegada(String string);
 
 }

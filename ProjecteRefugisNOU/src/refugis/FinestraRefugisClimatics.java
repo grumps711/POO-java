@@ -2,12 +2,15 @@ package refugis;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.util.ArrayList;
+
+import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
@@ -42,6 +45,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
     private JTextField campNomRefugiEntrant;
     private JCheckBox checkPrivat;
     private JTextField campPreu;
+    private JLabel estatEntrada;
     private JButton botoCercar;
     private JButton botoAlta;
     private JButton botoNetejar;
@@ -86,8 +90,8 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         //***********Menu superiorr************/
         JMenuBar barra = new JMenuBar();
         JMenu refugiMenu = new JMenu("Refugis");
-        JMenu entradaMenu = new JMenu("Entrada");
-        JMenu sortidaMenu = new JMenu("Sortir");
+        JMenu entradaMenu = new JMenu("Registre");
+        JMenu sortidaMenu = new JMenu("Menu");
         JMenuItem novaEntrada = new JMenuItem("Nova entrada");
         JMenuItem opcioAlta = new JMenuItem("Alta");
         JMenuItem opcioCerca = new JMenuItem("Cerca");
@@ -120,7 +124,7 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         opcioSortir.addActionListener(new ActionListener() {
             @Override
               public void actionPerformed(ActionEvent e) {
-                cardLayout.show(pantalles, "Entrada"); //mostres el contenidor pantalles i dius el nom del panel "Cerca" que vols veure
+                dispose();
             }
         });
 
@@ -279,15 +283,19 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
         JPanel filaBotons = new JPanel(new FlowLayout());
         JLabel labelDniEntrada = new JLabel("DNI del nou entrant:");
         JLabel labelNomRefugi = new JLabel("Nom del refugi que estem:");
+        estatEntrada = new JLabel("");
         campDniEntrada = new JTextField(20);
         campNomRefugiEntrant = new JTextField(20);
         botoEntrada = new JButton("Entrada");
+
+        estatEntrada.setOpaque(true); //permet el color de fons a assignar!
 
         filaDniEntrada.add(labelDniEntrada);
         filaDniEntrada.add(campDniEntrada);
         filaNomRefugi.add(labelNomRefugi);
         filaNomRefugi.add(campNomRefugiEntrant);
         filaBotons.add(botoEntrada);
+        filaBotons.add(estatEntrada);
 
         panelEntrada.add(filaDniEntrada, BorderLayout.NORTH);
         panelEntrada.add(filaNomRefugi, BorderLayout.CENTER);
@@ -463,6 +471,27 @@ public class FinestraRefugisClimatics extends JFrame implements VistaRefugis{
 
 
         return seleccionat.getRefugi(); // retornem el refugi seleccionat!
+    }
+
+
+
+    //* mostrem el text dins del label i posem el color! */
+    @Override
+    public void mostrarEntradaCorrecta() {
+        estatEntrada.setText("La persona pot passar!");
+        estatEntrada.setBackground(Color.GREEN);
+    }
+
+    @Override
+    public void mostrarEntradaRepetida() {
+        estatEntrada.setText("Aquesta persona ja ha entrat!");
+        estatEntrada.setBackground(Color.YELLOW);
+    }
+
+    @Override
+    public void mostrarEntradaDenegada(String string) {
+        estatEntrada.setText(string);
+        estatEntrada.setBackground(Color.RED);
     }
 
     

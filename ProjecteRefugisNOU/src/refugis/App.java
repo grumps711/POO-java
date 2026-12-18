@@ -15,7 +15,7 @@ public class App {
 
             @Override
             public void run() {
-                
+
 
                 VistaRefugis vista = new FinestraRefugisClimatics();   //* Creació de la vista (polimorfisme)
 
